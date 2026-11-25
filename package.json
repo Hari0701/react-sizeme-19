@@ -1,0 +1,61 @@
+{
+  "name": "react-sizeme-19",
+  "version": "1.0.0",
+  "description": "A drop-in replacement for react-sizeme that works with React 19 (fixes \"findDOMNode is not a function\"). Make components aware of their width and height.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc && cp src/index.mjs src/index.d.mts dist/ && cp src/types.d.ts dist/index.d.ts",
+    "test": "npm run build && node --test test/*.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "react",
+    "react19",
+    "react-sizeme",
+    "size",
+    "resize",
+    "width",
+    "height",
+    "dimensions",
+    "resize-observer",
+    "hoc",
+    "findDOMNode",
+    "responsive"
+  ],
+  "author": "Hariharan A T",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hari0701/react-sizeme-19.git"
+  },
+  "peerDependencies": {
+    "react": ">=16.8",
+    "react-dom": ">=16.8"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^26.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3"
+  }
+}
