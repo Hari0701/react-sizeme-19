@@ -3,7 +3,9 @@ const assert = require('node:assert');
 const { JSDOM } = require('jsdom');
 
 const dom = new JSDOM('<div></div>');
-Object.assign(global, { window: dom.window, document: dom.window.document, navigator: dom.window.navigator, IS_REACT_ACT_ENVIRONMENT: true });
+Object.assign(global, { window: dom.window, document: dom.window.document, IS_REACT_ACT_ENVIRONMENT: true });
+// Node 21+ has its own read-only navigator
+if (!global.navigator) global.navigator = dom.window.navigator;
 global.requestAnimationFrame = (fn) => setTimeout(fn, 0);
 global.cancelAnimationFrame = clearTimeout;
 
